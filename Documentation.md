@@ -1,3 +1,54 @@
+# Go Syntax to C
+
+## Contains
+```C
+#include "gostrings.h"
+
+int main() {
+    const char* str = "hello world";
+    const char* substr = "world";
+    if (contains(str, substr)) {
+        printf("'%s' contains '%s'\n", str, substr);
+    } else {
+        printf("'%s' does not contain '%s'\n", str, substr);
+    }
+    return 0;
+}
+
+//Outputs 'hello world' contains 'world'
+```
+
+## Join
+```C
+#include "gostrings.h"
+
+int main() {
+    const char* strings[] = {"apple", "orange", "banana", "grape"};
+    char* result = join(strings, ", ");
+    printf("Result: %s\n", result);
+    free(result);
+    
+    return 0;
+}
+
+//Result: apple, orange, banana, grape
+```
+
+## ReplaceAll
+```C
+#include "gostrings.h"
+
+int main() {
+    char str1[] = "Hello World, World!";
+    const char old1[] = "World";
+    const char new1[] = "Earth";
+    printf("%s\n", replaceall(str1, old1, new1)); // prints "Hello Earth, World!"
+    return 0;
+}
+
+// prints "Hello Earth, World!"
+```
+
 # Index
 
 ## Index
