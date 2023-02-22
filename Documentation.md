@@ -5,10 +5,25 @@
 #include "gostrings.h"
 
 int main() {
-    char str[] = "hello world";
+    char str[] = "hello world, world";
     char substr[] = "world";
-    int index = go_index(str, substr);
+    int index = index_of(str, substr);
     printf("Index of '%s' in '%s': %d\n", substr, str, index);
+    return 0;
+}
+
+//Output: Index of 'world' in 'hello world and world': 6
+```
+
+## LastIndex
+```C
+#include "gostrings.h"
+
+int main() {
+    char str[] = "hello world";
+    char substr[] = "o";
+    int index = last_index_of(str, substr);
+    printf("Last index of '%s' in '%s': %d\n", substr, str, index);
     return 0;
 }
 ```
