@@ -1,5 +1,13 @@
 # Go Syntax to C
 
+
+## Clone
+n.a
+
+## Compare
+n.a
+
+
 ## Contains
 ```C
 #include "gostrings.h"
@@ -18,68 +26,76 @@ int main() {
 //Outputs 'hello world' contains 'world'
 ```
 
-## Join
+## ContainsAny
+n.a
+
+## ContainsRunes
+
+## Count
 ```C
 #include "gostrings.h"
 
 int main() {
-    const char* strings[] = {"apple", "orange", "banana", "grape"};
-    char* result = join(strings, ", ");
-    printf("Result: %s\n", result);
+    const char s1[] = "Hello World, World!";
+    const char s2[] = "World";
+
+    int count = go_count(s1, s2);
+    printf("count of \"%s\" in \"%s\": %d\n", s2, s1, count); // prints "count of "World" in "Hello World, World!": 2"
+
+    return 0;
+}
+```
+
+## Cut
+n.a
+
+## CutPrefix
+n.a
+
+## CutSuffix
+n.a
+
+## Equalsfold
+```C
+#include "gostrings.h"
+
+int main() {
+    const char s1[] = "Hello";
+    const char s2[] = "hello";
+    const char s3[] = "world";
+
+    printf("%d\n", equalFold(s1, s2)); // prints 1 (true)
+    printf("%d\n", equalFold(s1, s3)); // prints 0 (false)
+
+    return 0;
+}
+```
+
+## Fields
+```C
+#include "gostrings.h"
+
+int main() {
+    char str[] = " hello   world\n  ";
+    int count = 0;
+
+    char **result = fields(str, &count);
+
+    for (int i = 0; i < count; i++) {
+        printf("%s\n", result[i]);
+        free(result[i]);
+    }
     free(result);
-    
+
     return 0;
 }
-
-//Result: apple, orange, banana, grape
+//outputs Hello
+//World
 ```
 
-## ReplaceAll
-```C
-#include "gostrings.h"
+## FieldsFunc
+n.a
 
-int main() {
-    char str1[] = "Hello World, World!";
-    const char old1[] = "World";
-    const char new1[] = "Earth";
-    printf("%s\n", replaceall(str1, old1, new1)); // prints "Hello Earth, World!"
-    return 0;
-}
-
-// prints "Hello Earth, World!"
-```
-
-# Index
-
-## Index
-```C
-#include "gostrings.h"
-
-int main() {
-    char str[] = "hello world, world";
-    char substr[] = "world";
-    int index = index_of(str, substr);
-    printf("Index of '%s' in '%s': %d\n", substr, str, index);
-    return 0;
-}
-
-//Output: Index of 'world' in 'hello world and world': 6
-```
-
-## LastIndex
-```C
-#include "gostrings.h"
-
-int main() {
-    char str[] = "hello world";
-    char substr[] = "o";
-    int index = last_index_of(str, substr);
-    printf("Last index of '%s' in '%s': %d\n", substr, str, index);
-    return 0;
-}
-```
-
-# Prefix/Suffix
 ## HasPrefix
 
 ```C
@@ -117,4 +133,75 @@ int main() {
     return 0;
 }
 //In this case, it's "true" because char "world" is the suffix of char "hello world"
+```
+
+## Index
+```C
+#include "gostrings.h"
+
+int main() {
+    char str[] = "hello world, world";
+    char substr[] = "world";
+    int index = index_of(str, substr);
+    printf("Index of '%s' in '%s': %d\n", substr, str, index);
+    return 0;
+}
+
+//Output: Index of 'world' in 'hello world and world': 6
+```
+
+## LastIndex
+```C
+#include "gostrings.h"
+
+int main() {
+    char str[] = "hello world";
+    char substr[] = "o";
+    int index = last_index_of(str, substr);
+    printf("Last index of '%s' in '%s': %d\n", substr, str, index);
+    return 0;
+}
+```
+
+## Map
+n.a
+
+## Repeat
+n.a
+
+## Replace
+n.a
+
+## ReplaceAll
+```C
+#include "gostrings.h"
+
+int main() {
+    char str1[] = "Hello World, World!";
+    const char old1[] = "World";
+    const char new1[] = "Earth";
+    printf("%s\n", replaceall(str1, old1, new1)); // prints "Hello Earth, World!"
+    return 0;
+}
+
+// prints "Hello Earth, World!"
+```
+
+## Split
+n.a
+
+## Join
+```C
+#include "gostrings.h"
+
+int main() {
+    const char* strings[] = {"apple", "orange", "banana", "grape"};
+    char* result = join(strings, ", ");
+    printf("Result: %s\n", result);
+    free(result);
+    
+    return 0;
+}
+
+//Result: apple, orange, banana, grape
 ```
