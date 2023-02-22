@@ -188,7 +188,28 @@ int main() {
 ```
 
 ## Split
-n.a
+```C
+#include "gostrings.h"
+
+int main() {
+    char str[] = "Hello,World";
+    char *sep = ",";
+    int count = 0;
+
+    char **result = split(str, sep, &count);
+
+    for (int i = 0; i < count; i++) {
+        printf("%d -> %s\n", i, result[i]);
+        free(result[i]);
+    }
+    free(result);
+
+    return 0;
+}
+//Output:
+//0 -> Hello
+//1 -> World
+```
 
 ## Join
 ```C
