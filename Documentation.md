@@ -2,7 +2,22 @@
 
 
 ## Clone
-n.a
+Clone system is a bit different, the clone system will hold onto the pointer and de-allocate it at clone_collect() allowing for easier char* memory management.
+```C
+#include "gostrings.h"
+
+int main() {
+
+    char *str1 = Clone("hello world");
+    char *str2 = Clone(str1);
+    printf("%s\n", str1); //hello world
+    printf("%s\n", str2); //hello world
+
+    clone_collect(); //this de-allocates all the clones
+
+    return 0;
+}
+```
 
 ## Compare
 n.a
