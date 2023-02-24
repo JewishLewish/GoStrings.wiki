@@ -321,6 +321,72 @@ int main() {
 //1 -> World
 ```
 
+## SplitAfter
+```C
+#include "gostrings.h"
+
+int main() {
+    const char *str = "hello,world,how,are,you";
+    const char *sep = ",";
+    int count;
+    char **result = split_after(str, sep, &count);
+
+    for (int i = 0; i < count; i++) {
+        printf("%s\n", result[i]);
+        free(result[i]);
+    }
+    free(result);
+    return 0;
+}
+
+/*Output:
+hello,
+world,
+how,
+are,
+you
+*/
+```
+
+## SplitAfterN
+```C
+#include "gostrings.h"
+
+int main(void) {
+    const char *str = "hello,world,how,are,you";
+    int count;
+    char **result = split_after_n(str, ",", 3, &count);
+    for (int i = 0; i < count; i++) {
+        printf("%s\n", result[i]);
+        free(result[i]);
+    }
+    free(result);
+    return 0;
+}
+
+/*output
+hello,world,how,
+are,
+you*/
+```
+
+## SplitN
+```C
+int main() {
+    const char *str = "hello,world,how,are,you";
+    const char *sep = ",";
+    int max_splits = 3;
+    int count;
+    char **result = split_n(str, sep, max_splits, &count);
+    for (int i = 0; i < count; i++) {
+        printf("%s\n", result[i]);
+        free(result[i]);
+    }
+    free(result);
+    return 0;
+}
+```
+
 ## Join
 ```C
 #include "gostrings.h"
