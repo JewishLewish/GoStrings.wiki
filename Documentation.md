@@ -55,6 +55,18 @@ int main() {
 n.a
 
 ## ContainsRunes
+Contains cans be used the same way
+```C
+int main() {
+    const char* str = "ᛈᚢᛒᛚᛁᚲ";
+    const char* substr = "ᚲ";
+    if (contains(str, substr)) {
+        printf("'%s' contains '%s'\n", str, substr);
+    } else {
+        printf("'%s' does not contain '%s'\n", str, substr);
+    }
+    return 0;
+}```
 
 ## Count
 ```C
