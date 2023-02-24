@@ -20,7 +20,17 @@ int main() {
 ```
 
 ## Compare
-n.a
+```C
+#include "gostrings.h"
+
+int main() {
+  char str1[] = "Hello";
+  char str2[] = "World";
+  int result = compare(str1, str2);
+  printf("%d\n", result);
+  return 0;
+}
+```
 
 
 ## Contains
@@ -62,7 +72,18 @@ int main() {
 ```
 
 ## Cut
-n.a
+```C
+#include "gostrings.h"
+
+int main() {
+  char str[] = "Hello,World,Goodbye";
+  char sep[] = ",";
+  char *result = cut(str, sep);
+  printf("%s\n", result); // -> Hello
+  free(result);
+  return 0;
+}
+```
 
 ## CutPrefix
 n.a
