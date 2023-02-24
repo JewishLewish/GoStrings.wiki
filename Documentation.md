@@ -337,6 +337,36 @@ int main() {
 //Result: apple, orange, banana, grape
 ```
 
+
+## ToLower / ToUpper
+```C
+#include "gostrings.h"
+
+int main() {
+    char *s = "Hello, World!";
+    char *lower = toLower(s);
+    char *upper = toUpper(s);
+    printf("%s\n", lower); //hello, world!
+    printf("%s\n", upper); //HELLO, WORLD!
+    free(lower);
+    free(upper);
+    return 0;
+}
+```
+
+## ToTitle
+```C
+#include "gostrings.h"
+
+int main() {
+    char *s = "the quick brown fox jumps over the lazy dog";
+    char *title = toTitle(s); //The Quick Brown Fox Jumps Over The Lazy Dog
+    printf("%s\n", title);
+    free(title);
+    return 0;
+}
+```
+
 ## Trim
 ```C
 #include "gostrings.h"
