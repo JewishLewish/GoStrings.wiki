@@ -245,7 +245,22 @@ int main() {
 n.a
 
 ## Repeat
-n.a
+```C
+#include "gostrings.h"
+
+int main() {
+    char *s = "hello ";
+    int count = 3;
+    char *result = repeat(s, count);
+    if (!result) {
+        fprintf(stderr, "Error: out of memory\n");
+        return 1;
+    }
+    printf("Result: %s\n", result); // Result: hello hello hello 
+    free(result);
+    return 0;
+}
+```
 
 ## Replace
 n.a
