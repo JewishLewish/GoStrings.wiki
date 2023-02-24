@@ -292,3 +292,17 @@ int main() {
 
 //Result: apple, orange, banana, grape
 ```
+
+## Trim
+```C
+#include "gostrings.h"
+
+int main() {
+  char str[] = "@@Example of trimming$$";
+  char chars[] = "@$";
+  char *result = trim(str, chars);
+  printf("%s\n", result); //Example of trimming
+  free(result);
+  return 0;
+}
+```
