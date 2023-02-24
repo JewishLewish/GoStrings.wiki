@@ -86,10 +86,40 @@ int main() {
 ```
 
 ## CutPrefix
-n.a
+```C
+#include "gostrings.h"
+
+int main() {
+  char str[] = "Hello,World";
+  char suffix[] = ",World";
+  char prefix[] = "Hello,";
+  char *result_suffix = cut_suffix(str, suffix); 
+  char *result_prefix = cut_prefix(str, prefix);
+  printf("%s\n", result_suffix); //Outputs "Hello"
+  printf("%s\n", result_prefix); //Outputs "World"
+  free(result_suffix);
+  free(result_prefix);
+  return 0;
+}
+```
 
 ## CutSuffix
-n.a
+```C
+#include "gostrings.h"
+
+int main() {
+  char str[] = "Hello,World";
+  char suffix[] = ",World";
+  char prefix[] = "Hello,";
+  char *result_suffix = cut_suffix(str, suffix); 
+  char *result_prefix = cut_prefix(str, prefix);
+  printf("%s\n", result_suffix); //Outputs "Hello"
+  printf("%s\n", result_prefix); //Outputs "World"
+  free(result_suffix);
+  free(result_prefix);
+  return 0;
+}
+```
 
 ## Equalsfold
 ```C
