@@ -263,7 +263,24 @@ int main() {
 ```
 
 ## Replace
-n.a
+```C
+#include "gostrings.h"
+
+int main() {
+    char *s = "hello,world!";
+    char *old = ",";
+    char *new = " and ";
+    char *result = replace(s, old, new);
+    if (result != NULL) {
+        printf("%s\n", result); //hello and world!
+        free(result);
+    } else {
+        fprintf(stderr, "Error: substring not found\n");
+        return 1;
+    }
+    return 0;
+}
+```
 
 ## ReplaceAll
 ```C
